@@ -1,0 +1,31 @@
+package main
+
+import(
+	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
+	"errors"
+)
+
+func commandMap(config *config) error {
+	url := ""
+	if config.next == nil && config.previous == nil {
+		url = "https://pokeapi.co/api/v2/location-area/"
+	} else if config.next != nil {
+		url = *config.next
+	} else if config.next == nil {
+		return errors.New("you're on the last page\n")
+	}
+	body, err := pokeapi.GetLocationArea(url)
+	if err != nil {
+		return err
+	}
+	page, err := pokeapi.Unmarshal(body)
+	if err != nil {
+		return err
+	}
+	config.next = page.Next
+	config.previous = page.Previous
+	for _, area := range page.Results {
+		println(area.Name)
+	}
+	return nil
+}
