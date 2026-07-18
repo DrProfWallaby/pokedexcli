@@ -1,20 +1,20 @@
 package main
 
-import(
-	"fmt"
+import (
 	"bufio"
-	"strings"
+	"fmt"
 	"os"
+	"strings"
 )
 
 type cliCommand struct {
-	name 		string
+	name        string
 	description string
-	callback 	func(*config) error
+	callback    func(*config) error
 }
 
 type config struct {
-	next 	 *string
+	next     *string
 	previous *string
 }
 
@@ -23,24 +23,24 @@ var REPLConfig = &config{}
 
 func populateCommands() {
 	commands["exit"] = cliCommand{
-		name: 		 "exit",
+		name:        "exit",
 		description: "Exit the Pokedex",
-		callback: 	 commandExit,
+		callback:    commandExit,
 	}
 	commands["help"] = cliCommand{
-		name: 		 "help",
+		name:        "help",
 		description: "Displays a help message",
-		callback: 	 commandHelp,
+		callback:    commandHelp,
 	}
 	commands["map"] = cliCommand{
-		name: "map",
+		name:        "map",
 		description: "Displays the next 20 locations",
-		callback: commandMap,
+		callback:    commandMap,
 	}
 	commands["mapb"] = cliCommand{
-		name: 		 "mapb",
+		name:        "mapb",
 		description: "Displays the previous 20 locations",
-		callback: 	 commandMapb,
+		callback:    commandMapb,
 	}
 }
 
@@ -66,7 +66,7 @@ func REPLLoop() {
 			if err != nil {
 				fmt.Printf("Error: %v\n", err)
 			}
-		}else{
+		} else {
 			println("Unknown command")
 		}
 	}

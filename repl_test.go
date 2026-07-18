@@ -1,12 +1,12 @@
 package main
 
-import(
+import (
 	"testing"
 )
 
 func TestCleanInput(t *testing.T) {
 	cases := []struct {
-		input 	 string
+		input    string
 		expected []string
 	}{
 		{
@@ -37,5 +37,5 @@ func TestCleanInput(t *testing.T) {
 			}
 		}
 	}
-	
+
 }

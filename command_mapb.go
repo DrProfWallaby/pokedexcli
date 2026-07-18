@@ -1,8 +1,8 @@
 package main
 
-import(
-	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
+import (
 	"errors"
+	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
 )
 
 func commandMapb(config *config) error {

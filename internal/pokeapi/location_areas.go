@@ -1,10 +1,10 @@
 package pokeapi
 
-import(
-	"io"
-	"fmt"
-	"net/http"
+import (
 	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
 )
 
 type LocationArea struct {
@@ -13,9 +13,9 @@ type LocationArea struct {
 }
 
 type Page struct {
-	Count 	 int			`json:"count"`
-	Next     *string 		`json:"next"`
-	Previous *string 		`json:"previous"`
+	Count    int            `json:"count"`
+	Next     *string        `json:"next"`
+	Previous *string        `json:"previous"`
 	Results  []LocationArea `json:"results"`
 }
 
@@ -25,7 +25,7 @@ func GetLocationArea(url string) ([]byte, error) {
 		return nil, err
 	}
 	defer res.Body.Close()
-	
+
 	if res.StatusCode > 299 {
 		err = fmt.Errorf("Response failed with status code: %d", res.StatusCode)
 		return nil, err
