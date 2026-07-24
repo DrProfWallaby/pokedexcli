@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 	"github.com/drprofwallaby/pokedexcli/internal/pokecache"
+	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
 )
 
 type cliCommand struct {
@@ -19,10 +20,14 @@ type config struct {
 	next     *string
 	previous *string
 	cache 	 *pokecache.Cache
+	pokedex  map[string]pokeapi.Pokemon
 }
 
 var commands = make(map[string]cliCommand)
-var REPLConfig = &config{cache: pokecache.NewCache(5 * time.Second)}
+var REPLConfig = &config{
+	cache: pokecache.NewCache(5 * time.Second),
+	pokedex: make(map[string]pokeapi.Pokemon),
+}
 
 func populateCommands() {
 	commands["exit"] = cliCommand{
@@ -49,6 +54,11 @@ func populateCommands() {
 		name: "explore",
 		description: "Displays the available Pokemon at a given location",
 		callback: commandExplore,
+	}
+	commands["catch"] = cliCommand{
+		name: "catch",
+		description: "Attempt to catch a Pokemon",
+		callback: commandCatch,
 	}
 }
 

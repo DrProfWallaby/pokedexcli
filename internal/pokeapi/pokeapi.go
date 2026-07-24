@@ -8,30 +8,6 @@ import (
 	"github.com/drprofwallaby/pokedexcli/internal/pokecache"
 )
 
-type LocationArea struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
-type PokemonEncounters []struct {
-		Pokemon struct {
-			Name string `json:"name"`
-			URL  string `json:"url"`
-		} `json:"pokemon"`
-	}
-
-
-type Page struct {
-	Count    int            `json:"count"`
-	Next     *string        `json:"next"`
-	Previous *string        `json:"previous"`
-	Results  []LocationArea `json:"results"`
-}
-
-type DetailedPage struct {
-	PokemonEncounters PokemonEncounters `json:"pokemon_encounters"`
-}
-
 func GetJSON(url string, cache *pokecache.Cache) ([]byte, error) {
 	entry, ok := cache.Get(url)
 	if ok {
@@ -71,4 +47,13 @@ func UnmarshalDetailedPage(body []byte) (DetailedPage, error) {
 		return DetailedPage{}, err
 	}
 	return detailedPage, nil
+}
+
+func UnmarshalPokemon(body []byte) (Pokemon, error) {
+	pokemon := Pokemon{}
+	err := json.Unmarshal(body, &pokemon)
+	if err != nil {
+		return Pokemon{}, err
+	}
+	return pokemon, nil
 }
