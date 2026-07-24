@@ -5,12 +5,21 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"github.com/drprofwallaby/pokedexcli/internal/pokecache"
 )
 
 type LocationArea struct {
 	Name string `json:"name"`
 	URL  string `json:"url"`
 }
+
+type PokemonEncounters []struct {
+		Pokemon struct {
+			Name string `json:"name"`
+			URL  string `json:"url"`
+		} `json:"pokemon"`
+	}
+
 
 type Page struct {
 	Count    int            `json:"count"`
@@ -19,7 +28,15 @@ type Page struct {
 	Results  []LocationArea `json:"results"`
 }
 
-func GetLocationArea(url string) ([]byte, error) {
+type DetailedPage struct {
+	PokemonEncounters PokemonEncounters `json:"pokemon_encounters"`
+}
+
+func GetJSON(url string, cache *pokecache.Cache) ([]byte, error) {
+	entry, ok := cache.Get(url)
+	if ok {
+		return entry, nil
+	}
 	res, err := http.Get(url)
 	if err != nil {
 		return nil, err
@@ -34,14 +51,24 @@ func GetLocationArea(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	cache.Add(url, body)
 	return body, nil
 }
 
-func Unmarshal(body []byte) (Page, error) {
+func UnmarshalPage(body []byte) (Page, error) {
 	page := Page{}
 	err := json.Unmarshal(body, &page)
 	if err != nil {
 		return Page{}, err
 	}
 	return page, nil
+}
+
+func UnmarshalDetailedPage(body []byte) (DetailedPage, error) {
+	detailedPage := DetailedPage{}
+	err := json.Unmarshal(body, &detailedPage)
+	if err != nil {
+		return DetailedPage{}, err
+	}
+	return detailedPage, nil
 }

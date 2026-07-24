@@ -5,7 +5,7 @@ import (
 	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
 )
 
-func commandMap(config *config) error {
+func commandMap(config *config, arguments []string) error {
 	url := ""
 	if config.next == nil && config.previous == nil {
 		url = "https://pokeapi.co/api/v2/location-area/"
@@ -14,11 +14,11 @@ func commandMap(config *config) error {
 	} else if config.next == nil {
 		return errors.New("you're on the last page\n")
 	}
-	body, err := pokeapi.GetLocationArea(url)
+	body, err := pokeapi.GetJSON(url, config.cache)
 	if err != nil {
 		return err
 	}
-	page, err := pokeapi.Unmarshal(body)
+	page, err := pokeapi.UnmarshalPage(body)
 	if err != nil {
 		return err
 	}

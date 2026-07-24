@@ -5,7 +5,7 @@ import (
 	"github.com/drprofwallaby/pokedexcli/internal/pokeapi"
 )
 
-func commandMapb(config *config) error {
+func commandMapb(config *config, arguments []string) error {
 	url := ""
 	if config.previous == nil {
 		return errors.New("you're on the first page\n")
@@ -13,11 +13,11 @@ func commandMapb(config *config) error {
 		url = *config.previous
 	}
 
-	body, err := pokeapi.GetLocationArea(url)
+	body, err := pokeapi.GetJSON(url, config.cache)
 	if err != nil {
 		return err
 	}
-	page, err := pokeapi.Unmarshal(body)
+	page, err := pokeapi.UnmarshalPage(body)
 	if err != nil {
 		return err
 	}

@@ -5,21 +5,24 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
+	"github.com/drprofwallaby/pokedexcli/internal/pokecache"
 )
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, []string) error
 }
 
 type config struct {
 	next     *string
 	previous *string
+	cache 	 *pokecache.Cache
 }
 
 var commands = make(map[string]cliCommand)
-var REPLConfig = &config{}
+var REPLConfig = &config{cache: pokecache.NewCache(5 * time.Second)}
 
 func populateCommands() {
 	commands["exit"] = cliCommand{
@@ -42,6 +45,11 @@ func populateCommands() {
 		description: "Displays the previous 20 locations",
 		callback:    commandMapb,
 	}
+	commands["explore"] = cliCommand{
+		name: "explore",
+		description: "Displays the available Pokemon at a given location",
+		callback: commandExplore,
+	}
 }
 
 func cleanInput(text string) []string {
@@ -52,6 +60,7 @@ func cleanInput(text string) []string {
 func REPLLoop() {
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
+		arguments := []string{}
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
 		input := scanner.Text()
@@ -60,9 +69,14 @@ func REPLLoop() {
 			println("Try 'help' if you're stuck")
 			continue
 		}
+		if len(words) > 1 {
+			for i := 1; i < len(words); i++ {
+				arguments = append(arguments, words[i])
+			}
+		}
 		command, ok := commands[words[0]]
 		if ok {
-			err := command.callback(REPLConfig)
+			err := command.callback(REPLConfig, arguments)
 			if err != nil {
 				fmt.Printf("Error: %v\n", err)
 			}

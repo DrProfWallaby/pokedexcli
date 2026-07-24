@@ -4,8 +4,8 @@ import (
 	"fmt"
 )
 
-func commandHelp(config *config) error {
-	commandNames := []string{"help", "exit", "map", "mapb"}
+func commandHelp(config *config, arguments []string) error {
+	commandNames := []string{"help", "exit", "map", "mapb", "explore"}
 	fmt.Printf("Welcome to the Pokedex!\nUsage:\n\n")
 	for _, command := range commandNames {
 		fmt.Printf("%s: %s\n", commands[command].name, commands[command].description)
