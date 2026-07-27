@@ -60,6 +60,11 @@ func populateCommands() {
 		description: "Attempt to catch a Pokemon",
 		callback: commandCatch,
 	}
+	commands["inspect"] = cliCommand{
+		name: "inspect",
+		description: "Inspect a previously caught Pokemon",
+		callback: commandInspect,
+	}
 }
 
 func cleanInput(text string) []string {
