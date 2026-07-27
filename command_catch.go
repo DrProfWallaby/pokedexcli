@@ -25,6 +25,7 @@ func commandCatch(config *config, arguments []string) error {
 	attempt := rand.Intn(700)
 	if attempt >= exp {
 		println(name + " was caught!")
+		println("You may now inspect it with the inspect command.")
 		config.pokedex[name] = pokemon
 	}else{
 		println(name + " escaped!")
